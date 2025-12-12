@@ -40,7 +40,7 @@ SLACK_WEBHOOK_URL=your-slack-webhook-url-here
 
 # Optional: Bot Token for rich interactions
 # Scopes needed: chat:write, channels:read
-SLACK_BOT_TOKEN=xoxb-your-bot-token
+SLACK_BOT_TOKEN=your-slack-bot-token-here
 ```
 
 ### Discord Integration
@@ -62,8 +62,8 @@ STRIPE_PUBLISHABLE_KEY=your-stripe-publishable-key-here
 STRIPE_WEBHOOK_SECRET=your-stripe-webhook-secret-here
 
 # Product/Price IDs (create in Stripe Dashboard)
-STRIPE_PRICE_PRO=your-stripe-price-id
-STRIPE_PRICE_BUSINESS=your-stripe-price-id
+STRIPE_PRICE_PRO=your-stripe-price-id-pro
+STRIPE_PRICE_BUSINESS=your-stripe-price-id-business
 ```
 
 ### Tinybird (Time-Series Analytics)
