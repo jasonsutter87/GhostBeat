@@ -1,0 +1,14 @@
+baseURL = 'https://ghostbeat.io/'
+languageCode = 'en-us'
+title = 'GhostBeat - Zero-Knowledge Uptime Monitoring'
+
+[params]
+CompanyName = 'GhostBeat'
+tagline = 'We monitor your uptime. We never see your traffic.'
+repoName = 'ghostbeat'
+
+[environments.development]
+baseURL = 'http://localhost:1313/'
+
+[environments.production]
+baseURL = 'https://ghostbeat.io/'

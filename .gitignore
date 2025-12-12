@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+public/
+.hugo_build.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Netlify
+.netlify/
+
+# Test coverage
+coverage/
+
+# Logs
+*.log
+npm-debug.log*

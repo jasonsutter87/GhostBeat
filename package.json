@@ -1,0 +1,23 @@
+{
+  "name": "ghostbeat",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "description": "Zero-Knowledge Uptime Monitoring - We monitor your uptime, never your traffic",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config tests/jest.config.js",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config tests/jest.config.js --watch",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config tests/jest.config.js --coverage",
+    "build:scss": "sass assets/src/scss:static/src/css --style=compressed",
+    "build:scss:watch": "sass assets/src/scss:static/src/css --watch",
+    "build": "npm run build:scss",
+    "dev": "hugo server -D"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "sass": "^1.69.5"
+  },
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.6",
+    "resend": "^6.6.0"
+  }
+}
