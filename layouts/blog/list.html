@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="hero" style="padding: 3rem 0;">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Blog</h1>
+      <p class="hero-subtitle">Updates, insights, and announcements from the GhostBeat team.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blog-list">
+  <div class="container">
+    <div class="blog-grid">
+      {{ range .Pages }}
+      <article class="blog-card">
+        <div class="blog-card-content">
+          <div class="blog-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            {{ if .Params.author }}
+            <span class="blog-author">{{ .Params.author }}</span>
+            {{ end }}
+          </div>
+          <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+          <p>{{ .Description }}</p>
+          {{ if .Params.tags }}
+          <div class="blog-tags">
+            {{ range .Params.tags }}
+            <span class="blog-tag">{{ . }}</span>
+            {{ end }}
+          </div>
+          {{ end }}
+          <a href="{{ .Permalink }}" class="blog-read-more">Read more &rarr;</a>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

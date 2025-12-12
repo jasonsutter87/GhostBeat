@@ -1,3 +1,110 @@
-footer {
-    background-color: yellow;
+// Footer Styles - Mobile First
+
+.site-footer {
+  background: var(--color-black);
+  color: var(--color-mid-grey);
+  padding: var(--space-12) 0 var(--space-6);
+
+  @include tablet-up {
+    padding: var(--space-12) 0 var(--space-8);
+  }
+
+  a {
+    color: var(--color-mid-grey);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+
+    &:hover {
+      color: var(--color-white);
+    }
+  }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+
+  @include tablet-up {
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-12);
+  }
+}
+
+.footer-brand {
+  .logo {
+    margin-bottom: var(--space-4);
+    color: var(--color-white);
+
+    &:hover {
+      color: var(--color-primary-light);
+    }
+  }
+
+  .logo-icon {
+    color: var(--color-primary-light);
+  }
+}
+
+.footer-tagline {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  max-width: 280px;
+  margin: 0;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+
+  @include tablet-up {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.footer-col {
+  h4 {
+    color: var(--color-white);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 var(--space-4);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: var(--space-2);
+  }
+
+  a {
+    font-size: var(--text-sm);
+  }
+}
+
+.footer-bottom {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  @include tablet-up {
+    margin-top: var(--space-12);
+  }
+
+  p {
+    font-size: var(--text-sm);
+    margin: 0;
+    text-align: center;
+
+    @include tablet-up {
+      text-align: left;
+    }
+  }
 }

@@ -1,7 +1,23 @@
 [build]
   publish = "public"
-  command = "hugo --config config.toml --gc --minify"
+  command = "npm run build"
+  functions = "netlify/functions"
 
 [context.production.environment]
   HUGO_VERSION = "0.147.4"
 
+[dev]
+  command = "hugo server -D --port 1313"
+  port = 8888
+  targetPort = 1313
+  publish = "public"
+  autoLaunch = false
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

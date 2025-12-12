@@ -12,3 +12,8 @@ baseURL = 'http://localhost:1313/'
 
 [environments.production]
 baseURL = 'https://ghostbeat.io/'
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+unsafe = true

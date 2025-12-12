@@ -1,6 +1,8 @@
 ---
 title: "GET /checks"
 description: "Get detailed information about a specific check"
+css: ['site.css']
+cta: false
 ---
 
 # GET /api/v1/checks

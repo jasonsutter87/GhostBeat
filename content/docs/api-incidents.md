@@ -1,6 +1,8 @@
 ---
 title: "GET /incidents"
 description: "Get incident history for your monitored endpoints"
+css: ['site.css']
+cta: false
 ---
 
 # GET /api/v1/incidents

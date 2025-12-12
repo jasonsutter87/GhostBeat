@@ -9,11 +9,13 @@
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config tests/jest.config.js --coverage",
     "build:scss": "sass assets/src/scss:static/src/css --style=compressed",
     "build:scss:watch": "sass assets/src/scss:static/src/css --watch",
-    "build": "npm run build:scss",
-    "dev": "hugo server -D"
+    "build": "npm run build:scss && hugo",
+    "dev": "hugo server -D",
+    "dev:full": "npx netlify dev"
   },
   "devDependencies": {
     "jest": "^29.7.0",
+    "netlify-cli": "^23.12.3",
     "sass": "^1.69.5"
   },
   "dependencies": {

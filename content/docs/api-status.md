@@ -1,6 +1,8 @@
 ---
 title: "GET /status"
 description: "Get overall uptime status for all monitored endpoints"
+css: ['site.css']
+cta: false
 ---
 
 # GET /api/v1/status

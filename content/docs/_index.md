@@ -1,6 +1,8 @@
 ---
 title: "API Documentation"
 description: "GhostBeat Public API documentation for developers"
+css: ['site.css']
+cta: false
 ---
 
 # GhostBeat API Documentation

@@ -1,0 +1,156 @@
+{{ define "main" }}
+<section class="hero" style="padding: 4rem 0;">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Don't Trust Us. Verify.</h1>
+      <p class="hero-subtitle">We claim zero-knowledge monitoring. Here's how to prove it yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="docs-container" style="padding: 3rem 0;">
+  <div class="container">
+    <div class="security-content" style="max-width: 800px; margin: 0 auto;">
+
+      <h2>The Problem With "Trust Us"</h2>
+      <p>Every monitoring company says they care about security. But claims like "we don't log your data" are meaningless without proof. You shouldn't have to trust us—you should be able to verify.</p>
+
+      <h2>How GhostBeat Works</h2>
+
+      <h3>Option 1: SDK with Client-Side Hashing</h3>
+      <p>Our open-source SDK hashes your URLs <strong>on your infrastructure</strong> before anything is sent to GhostBeat.</p>
+
+      <pre><code>// This runs on YOUR server
+const gb = new GhostBeat({ apiKey: 'gb_xxx', debug: true });
+
+// URL is hashed locally, never sent in plaintext
+await gb.registerEndpoint('https://api.yoursite.com/secret/endpoint?token=abc123');
+
+// Console output:
+// [GhostBeat] URL hashed locally:
+//   Original: https://api.yoursite.com/secret/endpoint?token=abc123
+//   Hash: sha256:7f8a3b2c1d4e5f6a7b8c9d0e1f2a3b4c...
+//   ⚠️ Only the hash is sent to GhostBeat</code></pre>
+
+      <p><strong>How to verify:</strong></p>
+      <ol>
+        <li>Read the SDK source code: <a href="/src/js/ghostbeat-sdk.js">/src/js/ghostbeat-sdk.js</a></li>
+        <li>Enable <code>debug: true</code> to see exactly what's hashed and sent</li>
+        <li>Inspect network requests—you'll only see hashes leaving your server</li>
+      </ol>
+
+      <h3>Option 2: Agent-Based Monitoring</h3>
+      <p>Run our open-source agent on your infrastructure. The agent performs the HTTP checks locally and only reports status codes and latency to GhostBeat.</p>
+
+      <pre><code># The agent runs on YOUR server
+# Checks happen locally, only results are sent
+ghostbeat-agent check https://internal.yourcompany.com/health
+
+# What's sent to GhostBeat:
+{
+  "checkId": "chk_abc123",
+  "status": "up",
+  "statusCode": 200,
+  "latency": 45
+}
+
+# What's NOT sent:
+# - The URL
+# - Response headers
+# - Response body
+# - Any request payloads</code></pre>
+
+      <h3>Option 3: Webhook Reporting</h3>
+      <p>Use your own monitoring script. Just POST results to our API.</p>
+
+      <pre><code># Your own cron job does the check
+curl -s -o /dev/null -w "%{http_code}" https://your-secret-api.com/health
+
+# Report only the result to GhostBeat
+curl -X POST https://ghostbeat.io/api/v1/report \
+  -H "X-API-Key: gb_xxx" \
+  -d '{"checkId": "chk_abc123", "status": "up", "latency": 45}'</code></pre>
+
+      <h2>What We Store</h2>
+
+      <table class="comparison-table" style="margin: 2rem 0;">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Stored?</th>
+            <th>Format</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>URL</td>
+            <td>No*</td>
+            <td>SHA-256 hash only (if using our checker)</td>
+          </tr>
+          <tr>
+            <td>Query parameters</td>
+            <td>No</td>
+            <td>Never captured</td>
+          </tr>
+          <tr>
+            <td>Request headers</td>
+            <td>No</td>
+            <td>Never captured</td>
+          </tr>
+          <tr>
+            <td>Response body</td>
+            <td>No</td>
+            <td>Never captured</td>
+          </tr>
+          <tr>
+            <td>Status code</td>
+            <td>Yes</td>
+            <td>Integer (200, 404, 500, etc.)</td>
+          </tr>
+          <tr>
+            <td>Latency</td>
+            <td>Yes</td>
+            <td>Milliseconds</td>
+          </tr>
+          <tr>
+            <td>Timestamp</td>
+            <td>Yes</td>
+            <td>ISO 8601</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><em>*If you use agent-based or webhook reporting, we never see your URLs at all.</em></p>
+
+      <h2>Open Source</h2>
+      <p>All client-side code is open source and auditable:</p>
+      <ul>
+        <li><a href="https://github.com/ghostbeat/sdk">JavaScript SDK</a> - Client-side hashing</li>
+        <li><a href="https://github.com/ghostbeat/agent">Monitoring Agent</a> - Self-hosted checks</li>
+        <li><a href="https://github.com/ghostbeat/cli">CLI Tool</a> - Command-line interface</li>
+      </ul>
+
+      <h2>Third-Party Audit</h2>
+      <p>Our infrastructure and code have been audited by [Auditor Name]. <a href="/audit-report.pdf">Read the full report</a>.</p>
+
+      <h2>Still Not Convinced?</h2>
+      <p>Good. You shouldn't blindly trust any vendor. Here's what you can do:</p>
+      <ol>
+        <li><strong>Use agent-based monitoring</strong> - We literally never see your URLs</li>
+        <li><strong>Inspect our SDK</strong> - Read every line, it's ~100 lines of code</li>
+        <li><strong>Watch network traffic</strong> - Verify what leaves your infrastructure</li>
+        <li><strong>Ask us anything</strong> - <a href="/contact/">Contact us</a> with security questions</li>
+      </ol>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Verify, then trust.</h2>
+    <p>Try the SDK with debug mode. See exactly what data is sent.</p>
+    <a href="/docs/" class="btn btn-primary btn-lg">View SDK Documentation</a>
+  </div>
+</section>
+{{ end }}

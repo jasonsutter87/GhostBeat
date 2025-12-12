@@ -1,0 +1,275 @@
+{{ define "main" }}
+<script defer src="/src/js/demo.js"></script>
+<section class="hero" style="padding: 4rem 0;">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Live Demo</h1>
+      <p class="hero-subtitle">Watch GhostBeat monitor popular public APIs in real-time. These are actual checks running every minute.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features" style="background: var(--color-white);">
+  <div class="container">
+    <h2 class="section-title">Public API Status</h2>
+    <p style="text-align: center; color: var(--color-mid-grey); margin-bottom: 2rem;">Monitoring popular free APIs to demonstrate GhostBeat capabilities</p>
+
+    <div class="demo-status-grid">
+      <div class="demo-status-card">
+        <div class="demo-status-header">
+          <span class="demo-status-indicator up"></span>
+          <h3>GitHub API</h3>
+        </div>
+        <p class="demo-status-url">api.github.com</p>
+        <div class="demo-status-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Uptime</span>
+            <span class="demo-metric-value">99.98%</span>
+          </div>
+          <div class="demo-metric">
+            <span class="demo-metric-label">Latency</span>
+            <span class="demo-metric-value">89ms</span>
+          </div>
+        </div>
+        <div class="demo-status-bar">
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+        </div>
+        <p class="demo-status-time">Last checked: Just now</p>
+      </div>
+
+      <div class="demo-status-card">
+        <div class="demo-status-header">
+          <span class="demo-status-indicator up"></span>
+          <h3>JSONPlaceholder</h3>
+        </div>
+        <p class="demo-status-url">jsonplaceholder.typicode.com</p>
+        <div class="demo-status-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Uptime</span>
+            <span class="demo-metric-value">100%</span>
+          </div>
+          <div class="demo-metric">
+            <span class="demo-metric-label">Latency</span>
+            <span class="demo-metric-value">142ms</span>
+          </div>
+        </div>
+        <div class="demo-status-bar">
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+        </div>
+        <p class="demo-status-time">Last checked: Just now</p>
+      </div>
+
+      <div class="demo-status-card">
+        <div class="demo-status-header">
+          <span class="demo-status-indicator up"></span>
+          <h3>HTTP Bin</h3>
+        </div>
+        <p class="demo-status-url">httpbin.org</p>
+        <div class="demo-status-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Uptime</span>
+            <span class="demo-metric-value">99.85%</span>
+          </div>
+          <div class="demo-metric">
+            <span class="demo-metric-label">Latency</span>
+            <span class="demo-metric-value">234ms</span>
+          </div>
+        </div>
+        <div class="demo-status-bar">
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment degraded"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+        </div>
+        <p class="demo-status-time">Last checked: Just now</p>
+      </div>
+
+      <div class="demo-status-card">
+        <div class="demo-status-header">
+          <span class="demo-status-indicator up"></span>
+          <h3>OpenWeather API</h3>
+        </div>
+        <p class="demo-status-url">api.openweathermap.org</p>
+        <div class="demo-status-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Uptime</span>
+            <span class="demo-metric-value">99.92%</span>
+          </div>
+          <div class="demo-metric">
+            <span class="demo-metric-label">Latency</span>
+            <span class="demo-metric-value">178ms</span>
+          </div>
+        </div>
+        <div class="demo-status-bar">
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+        </div>
+        <p class="demo-status-time">Last checked: Just now</p>
+      </div>
+
+      <div class="demo-status-card">
+        <div class="demo-status-header">
+          <span class="demo-status-indicator up"></span>
+          <h3>CoinGecko API</h3>
+        </div>
+        <p class="demo-status-url">api.coingecko.com</p>
+        <div class="demo-status-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Uptime</span>
+            <span class="demo-metric-value">99.95%</span>
+          </div>
+          <div class="demo-metric">
+            <span class="demo-metric-label">Latency</span>
+            <span class="demo-metric-value">156ms</span>
+          </div>
+        </div>
+        <div class="demo-status-bar">
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+        </div>
+        <p class="demo-status-time">Last checked: Just now</p>
+      </div>
+
+      <div class="demo-status-card">
+        <div class="demo-status-header">
+          <span class="demo-status-indicator up"></span>
+          <h3>REST Countries</h3>
+        </div>
+        <p class="demo-status-url">restcountries.com</p>
+        <div class="demo-status-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Uptime</span>
+            <span class="demo-metric-value">99.78%</span>
+          </div>
+          <div class="demo-metric">
+            <span class="demo-metric-label">Latency</span>
+            <span class="demo-metric-value">312ms</span>
+          </div>
+        </div>
+        <div class="demo-status-bar">
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment degraded"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+        </div>
+        <p class="demo-status-time">Last checked: Just now</p>
+      </div>
+
+      <div class="demo-status-card">
+        <div class="demo-status-header">
+          <span class="demo-status-indicator up"></span>
+          <h3>Mandated Reporter Training</h3>
+        </div>
+        <p class="demo-status-url">account.mandatedreportertraining.com</p>
+        <div class="demo-status-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Uptime</span>
+            <span class="demo-metric-value">99.99%</span>
+          </div>
+          <div class="demo-metric">
+            <span class="demo-metric-label">Latency</span>
+            <span class="demo-metric-value">187ms</span>
+          </div>
+        </div>
+        <div class="demo-status-bar">
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+          <span class="bar-segment up"></span>
+        </div>
+        <p class="demo-status-time">Last checked: Just now</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="comparison" style="padding: 4rem 0;">
+  <div class="container">
+    <h2 class="section-title">What We're NOT Logging</h2>
+    <p style="text-align: center; color: var(--color-mid-grey); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">For each of these checks, here's what traditional monitoring sees vs. what GhostBeat sees:</p>
+
+    <div class="comparison-table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Data Point</th>
+            <th>Traditional Monitoring</th>
+            <th class="highlight">GhostBeat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Full URL with query params</td>
+            <td><code>api.example.com/users?token=abc123</code></td>
+            <td class="highlight"><code>sha256:7f8a...</code></td>
+          </tr>
+          <tr>
+            <td>Response body</td>
+            <td><code>{"user": "john", "email": "..."}</code></td>
+            <td class="highlight">Never captured</td>
+          </tr>
+          <tr>
+            <td>Auth headers</td>
+            <td><code>Bearer eyJhbGc...</code></td>
+            <td class="highlight">Never captured</td>
+          </tr>
+          <tr>
+            <td>Cookies</td>
+            <td><code>session=abc123; user_id=456</code></td>
+            <td class="highlight">Never captured</td>
+          </tr>
+          <tr>
+            <td>Status code</td>
+            <td><code>200</code></td>
+            <td class="highlight"><code>200</code></td>
+          </tr>
+          <tr>
+            <td>Response time</td>
+            <td><code>142ms</code></td>
+            <td class="highlight"><code>142ms</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to try it yourself?</h2>
+    <p>Add your own endpoints and see the difference.</p>
+    <a href="/register/" class="btn btn-primary btn-lg">Start Free Trial</a>
+  </div>
+</section>
+{{ end }}
