@@ -80,5 +80,5 @@ export default async function handler(req, context) {
 }
 
 export const config = {
-  path: '/api/auth/verify-reset-token'
+  //path: '/api/auth/verify-reset-token'
 };

@@ -98,5 +98,5 @@ export default async function handler(req, context) {
 }
 
 export const config = {
-  path: '/api/v1/checks'
+  //path: '/api/v1/checks'
 };

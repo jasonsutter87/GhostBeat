@@ -152,6 +152,6 @@ export default async function handler(req, context) {
 
 // Netlify Scheduled Function config
 export const config = {
-  path: '/api/internal/run-checks',
+  //path: '/api/internal/run-checks',
   schedule: '* * * * *' // Every minute
 };

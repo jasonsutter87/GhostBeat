@@ -86,5 +86,5 @@ export default async function handler(req, context) {
 }
 
 export const config = {
-  path: '/api/auth/forgot'
+  //path: '/api/auth/forgot'
 };

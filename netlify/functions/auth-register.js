@@ -94,5 +94,5 @@ export default async function handler(req, context) {
 }
 
 export const config = {
-  path: '/api/auth/register'
+  //path: '/api/auth/register'
 };
