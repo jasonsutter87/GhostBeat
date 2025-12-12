@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="docs-container">
+  <aside class="docs-sidebar">
+    <nav class="docs-nav">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li class="nav-section">API Reference</li>
+        <li><a href="/docs/api-status/" {{ if eq .File.BaseFileName "api-status" }}class="active"{{ end }}>GET /status</a></li>
+        <li><a href="/docs/api-checks/" {{ if eq .File.BaseFileName "api-checks" }}class="active"{{ end }}>GET /checks</a></li>
+        <li><a href="/docs/api-incidents/" {{ if eq .File.BaseFileName "api-incidents" }}class="active"{{ end }}>GET /incidents</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main class="docs-content">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </main>
+</div>
+{{ end }}

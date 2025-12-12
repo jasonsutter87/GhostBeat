@@ -1,10 +1,148 @@
 {{ define "main" }}
-  <div class="row">
-    <div class="col-12 col-lg-6">
-        <h1>testing column1</h1>
-    </div>
-    <div class="col-12 col-lg-6">
-        <h1>testing column2</h1>
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ .Params.heroTitle | default "We monitor your uptime. We never see your traffic." }}</h1>
+      <p class="hero-subtitle">{{ .Params.heroSubtitle | default "Zero-knowledge uptime monitoring that tracks endpoint availability without logging request/response content." }}</p>
+      <div class="hero-cta">
+        <a href="{{ .Params.ctaLink | default "/register/" }}" class="btn btn-primary btn-lg">{{ .Params.ctaText | default "Start Free" }}</a>
+        <a href="/docs/" class="btn btn-secondary btn-lg">View API Docs</a>
+      </div>
     </div>
   </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">Privacy by Design</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h3>Zero Payload Logging</h3>
+        <p>We only store status codes and latency. Your request headers, response bodies, and auth tokens are never logged.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        </div>
+        <h3>URL Hashing</h3>
+        <p>Endpoint URLs are hashed before storage. Even we can't see what you're monitoring.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <h3>Compliance Ready</h3>
+        <p>Perfect for HIPAA, PCI-DSS, and SOC 2 environments. No sensitive data ever touches our servers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+        </div>
+        <h3>Real-time Alerts</h3>
+        <p>Get notified instantly via email, Slack, Discord, or webhooks when your endpoints go down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="comparison">
+  <div class="container">
+    <h2 class="section-title">Why GhostBeat?</h2>
+    <div class="comparison-table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Traditional Monitoring</th>
+            <th class="highlight">GhostBeat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Request/Response Logging</td>
+            <td>Logs everything</td>
+            <td class="highlight">Only status codes</td>
+          </tr>
+          <tr>
+            <td>Auth Headers</td>
+            <td>Visible in logs</td>
+            <td class="highlight">Never stored</td>
+          </tr>
+          <tr>
+            <td>API Payloads</td>
+            <td>Can be inspected</td>
+            <td class="highlight">Zero visibility</td>
+          </tr>
+          <tr>
+            <td>URL Storage</td>
+            <td>Plain text</td>
+            <td class="highlight">Hashed</td>
+          </tr>
+          <tr>
+            <td>Trust Model</td>
+            <td>Trust the vendor</td>
+            <td class="highlight">Trust no one</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <h2 class="section-title">Simple Pricing</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Free</h3>
+        <div class="price">$0<span>/mo</span></div>
+        <ul class="pricing-features">
+          <li>3 endpoints</li>
+          <li>5 minute checks</li>
+          <li>Email alerts</li>
+          <li>7 day history</li>
+        </ul>
+        <a href="/register/" class="btn btn-secondary">Get Started</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="popular-badge">Popular</div>
+        <h3>Pro</h3>
+        <div class="price">$19<span>/mo</span></div>
+        <ul class="pricing-features">
+          <li>20 endpoints</li>
+          <li>1 minute checks</li>
+          <li>Slack & Discord</li>
+          <li>90 day history</li>
+          <li>Public status page</li>
+          <li>TLS monitoring</li>
+        </ul>
+        <a href="/register/" class="btn btn-primary">Start Free Trial</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Business</h3>
+        <div class="price">$49<span>/mo</span></div>
+        <ul class="pricing-features">
+          <li>Unlimited endpoints</li>
+          <li>30 second checks</li>
+          <li>Multi-region</li>
+          <li>365 day history</li>
+          <li>API access</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="/register/" class="btn btn-secondary">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Start monitoring in 60 seconds</h2>
+    <p>No credit card required. Free forever for up to 3 endpoints.</p>
+    <a href="/register/" class="btn btn-primary btn-lg">Create Free Account</a>
+  </div>
+</section>
 {{ end }}

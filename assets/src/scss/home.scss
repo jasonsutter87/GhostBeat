@@ -1,12 +1,392 @@
-@mixin blade-padding {
-    padding: 25px 0;
-  
-    @media (min-width: 768px) {
-        padding: 50px 0;
-    }
+// GhostBeat Homepage - Mobile First
+@import 'shared/variables';
+
+// Hero Section
+.hero {
+  padding: 3rem 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #5b21b6 100%);
+  color: var(--color-white);
+  text-align: center;
+
+  @include tablet-up {
+    padding: 5rem 0;
+  }
+
+  @include desktop-up {
+    padding: 6rem 0;
+  }
 }
 
-#index-hero-section {
-    @include blade-padding;
-    background-color: green;
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+
+  @include tablet-up {
+    font-size: 2.5rem;
+  }
+
+  @include desktop-up {
+    font-size: 3rem;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+
+  @include tablet-up {
+    font-size: 1.125rem;
+  }
+}
+
+.hero-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: center;
+
+  @include tablet-up {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+// Buttons
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  border: none;
+
+  &-primary {
+    background: var(--color-white);
+    color: var(--color-primary);
+
+    &:hover {
+      background: var(--color-light);
+      transform: translateY(-2px);
+    }
+  }
+
+  &-secondary {
+    background: transparent;
+    color: var(--color-white);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+
+  &-lg {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+
+    @include tablet-up {
+      padding: 1rem 2.5rem;
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// Section Titles
+.section-title {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+
+  @include tablet-up {
+    font-size: 2rem;
+    margin-bottom: 3rem;
+  }
+}
+
+// Features Section
+.features {
+  padding: 3rem 0;
+  background: var(--color-light);
+
+  @include tablet-up {
+    padding: 5rem 0;
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @include tablet-up {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  @include desktop-up {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.feature-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+
+  @include tablet-up {
+    padding: 2rem;
+  }
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.feature-card h3 {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-black);
+}
+
+.feature-card p {
+  font-size: 0.9375rem;
+  color: var(--color-mid-grey);
+  line-height: 1.6;
+  margin: 0;
+}
+
+// Comparison Section
+.comparison {
+  padding: 3rem 0;
+
+  @include tablet-up {
+    padding: 5rem 0;
+  }
+}
+
+.comparison-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+
+  th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-light);
+
+    @include tablet-up {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+
+  th {
+    background: var(--color-light);
+    font-weight: 600;
+    color: var(--color-black);
+
+    &.highlight {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+  }
+
+  td.highlight {
+    background: rgba(124, 58, 237, 0.05);
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+}
+
+// Pricing Section
+.pricing {
+  padding: 3rem 0;
+  background: var(--color-light);
+
+  @include tablet-up {
+    padding: 5rem 0;
+  }
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  @include tablet-up {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.pricing-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+
+  &.featured {
+    border: 2px solid var(--color-primary);
+
+    @include tablet-up {
+      transform: scale(1.05);
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-black);
+  }
+
+  .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: 1.5rem;
+
+    span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--color-mid-grey);
+    }
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+
+    &:hover {
+      background: var(--color-primary-dark);
+    }
+  }
+
+  .btn-secondary {
+    background: var(--color-light);
+    color: var(--color-black);
+    border: none;
+
+    &:hover {
+      background: var(--color-mid-grey);
+      color: var(--color-white);
+    }
+  }
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 0.25rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+
+  li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--color-dark-grey);
+    font-size: 0.9375rem;
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-success);
+      font-weight: 600;
+    }
+  }
+}
+
+// CTA Section
+.cta-section {
+  padding: 3rem 0;
+  text-align: center;
+  background: var(--color-black);
+  color: var(--color-white);
+
+  @include tablet-up {
+    padding: 5rem 0;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+
+    @include tablet-up {
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    color: var(--color-mid-grey);
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+
+    &:hover {
+      background: var(--color-primary-light);
+    }
+  }
 }

@@ -1,0 +1,337 @@
+// Public Status Page - Mobile First
+
+.status-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+}
+
+.status-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .company-logo {
+    max-height: 48px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+
+    @media (min-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  .status-description {
+    color: var(--color-mid-grey);
+  }
+}
+
+// Overall Status Banner
+.status-banner {
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+
+  &.operational {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: white;
+  }
+
+  &.degraded {
+    background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+    color: white;
+  }
+
+  &.outage {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+  }
+
+  .status-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+
+    @media (min-width: 768px) {
+      font-size: 3rem;
+    }
+  }
+
+  .status-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+
+    @media (min-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .status-subtitle {
+    opacity: 0.9;
+    font-size: 0.9375rem;
+  }
+}
+
+// Component List
+.components-section {
+  background: var(--color-white);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+
+  .section-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--color-light);
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+}
+
+.component-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-light);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .component-name {
+    font-weight: 500;
+    color: var(--color-black);
+  }
+
+  .component-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+
+    &::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    &.operational {
+      color: var(--color-success);
+
+      &::before {
+        background: var(--color-success);
+      }
+    }
+
+    &.degraded {
+      color: var(--color-warning);
+
+      &::before {
+        background: var(--color-warning);
+      }
+    }
+
+    &.outage {
+      color: var(--color-error);
+
+      &::before {
+        background: var(--color-error);
+      }
+    }
+  }
+}
+
+// Uptime Graph
+.uptime-section {
+  margin-bottom: 2rem;
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+}
+
+.uptime-bar {
+  display: flex;
+  gap: 2px;
+  height: 32px;
+  margin-bottom: 0.5rem;
+
+  .day {
+    flex: 1;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: scaleY(1.1);
+    }
+
+    &.up {
+      background: var(--color-success);
+    }
+
+    &.down {
+      background: var(--color-error);
+    }
+
+    &.partial {
+      background: var(--color-warning);
+    }
+
+    &.no-data {
+      background: var(--color-light);
+    }
+  }
+}
+
+.uptime-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-mid-grey);
+}
+
+// Incident History
+.incidents-section {
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+}
+
+.incident-item {
+  background: var(--color-white);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  .incident-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .incident-title {
+    font-weight: 600;
+    color: var(--color-black);
+  }
+
+  .incident-status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+
+    &.resolved {
+      background: rgba(22, 163, 74, 0.1);
+      color: var(--color-success);
+    }
+
+    &.investigating {
+      background: rgba(234, 179, 8, 0.1);
+      color: var(--color-warning);
+    }
+  }
+
+  .incident-date {
+    font-size: 0.875rem;
+    color: var(--color-mid-grey);
+    margin-bottom: 0.5rem;
+  }
+
+  .incident-updates {
+    border-left: 2px solid var(--color-light);
+    padding-left: 1rem;
+    margin-top: 1rem;
+  }
+
+  .update-item {
+    margin-bottom: 0.75rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .update-status {
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+
+    .update-time {
+      font-size: 0.75rem;
+      color: var(--color-mid-grey);
+    }
+
+    .update-message {
+      font-size: 0.9375rem;
+      color: var(--color-dark-grey);
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+// Subscribe Section
+.subscribe-section {
+  background: var(--color-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--color-mid-grey);
+    margin-bottom: 1rem;
+  }
+
+  .subscribe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    @media (min-width: 480px) {
+      flex-direction: row;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--color-mid-grey);
+      border-radius: 8px;
+      font-size: 1rem;
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-primary);
+      }
+    }
+  }
+}
